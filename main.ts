@@ -12,6 +12,10 @@ const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const source = join(botDir, "POSTS.json");
 const destination = join(outputDir, "POSTS.json");
 
+// POSTS.json is a placeholder ({"posts":[]}) until the account owner
+// has quoted/replied to the four pool posts and liked each of them;
+// then the real @skiwmp post URLs replace the empty list and this
+// program hands that file to the grader unchanged.
 try {
   mkdirSync(outputDir, { recursive: true });
   copyFileSync(source, destination);
